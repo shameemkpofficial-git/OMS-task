@@ -1,50 +1,149 @@
-# Welcome to your Expo app 👋
+# Order Management System (OMS) - Offline-First
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native/Expo application with offline-first functionality for managing orders. Orders are stored locally and automatically synced to a backend server when online.
 
-## Get started
+## Features
 
-1. Install dependencies
+- ✅ **Create Orders** - Add orders with items and amounts
+- 📱 **Offline Support** - Works without internet connection
+- 🔄 **Auto Sync** - Automatically syncs pending orders when online
+- 📊 **Sync Status** - Visual indicators for order sync status (Pending/Synced/Failed)
+- 💾 **Local Storage** - Uses AsyncStorage for persistent data
+- 🌐 **Network Detection** - Monitors connectivity and adapts behavior
+- 🎨 **Modern UI** - Clean, iOS-inspired design
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+### Frontend
+- React Native (Expo)
+- TypeScript
+- AsyncStorage (offline persistence)
+- Expo Network (connectivity detection)
 
-   ```bash
-   npx expo start
-   ```
+### Backend
+- Express.js
+- In-memory storage
+- CORS enabled
 
-In the output, you'll find options to open the app in a
+## Setup Instructions
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### 1. Install Dependencies
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+**Frontend:**
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+**Backend:**
+```bash
+cd server
+npm install
+```
 
-## Learn more
+### 2. Start the Backend Server
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+cd server
+npm start
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+The server will run on `http://localhost:3000`
 
-## Join the community
+### 3. Start the Expo App
 
-Join our community of developers creating universal apps.
+In a new terminal, from the root directory:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npx expo start
+```
+
+Then choose your platform:
+- Press `i` for iOS simulator
+- Press `a` for Android emulator
+- Press `w` for web
+- Scan QR code with Expo Go app
+
+## Usage
+
+### Creating Orders
+
+1. Navigate to the **Orders** tab
+2. Tap the **+** button
+3. Add items with quantities
+4. Enter total amount
+5. Tap **Create Order**
+
+### Offline Mode
+
+- Orders created while offline are stored locally
+- Status shows as **Pending**
+- Orders automatically sync when connection is restored
+- Manual sync available via sync button
+
+### Sync Status Indicators
+
+- 🟠 **Pending** - Waiting to sync
+- 🟢 **Synced** - Successfully uploaded to server
+- 🔴 **Failed** - Sync failed (will retry)
+
+## API Endpoints
+
+- `GET /api/orders` - Get all orders
+- `POST /api/orders` - Create single order
+- `POST /api/orders/batch` - Batch sync orders
+- `DELETE /api/orders/:id` - Delete order
+- `GET /health` - Health check
+
+## Project Structure
+
+```
+OMS/
+├── app/
+│   └── (tabs)/
+│       ├── orders.tsx          # Main orders screen
+│       ├── index.tsx           # Home screen
+│       └── explore.tsx         # Explore screen
+├── components/
+│   ├── OrderList.tsx           # Order list component
+│   └── CreateOrderForm.tsx     # Order creation form
+├── services/
+│   └── orderService.ts         # Order management logic
+└── server/
+    ├── server.js               # Express backend
+    └── package.json
+```
+
+## Testing Offline Functionality
+
+### iOS Simulator
+1. Open Settings app
+2. Toggle Airplane Mode
+
+### Android Emulator
+1. Swipe down from top
+2. Toggle Airplane Mode
+
+### Physical Device
+- Enable Airplane Mode
+- Or disable WiFi/Mobile Data
+
+## Development
+
+### Backend Development Mode
+
+```bash
+cd server
+npm run dev  # Uses nodemon for auto-reload
+```
+
+### Clear All Data
+
+To reset the app data during development, you can clear AsyncStorage from the app or restart the backend server.
+
+## Learn More
+
+- [Expo Documentation](https://docs.expo.dev/)
+- [React Native Documentation](https://reactnative.dev/)
+- [AsyncStorage](https://react-native-async-storage.github.io/async-storage/)
+- [Express.js](https://expressjs.com/)
+# OMS-task
